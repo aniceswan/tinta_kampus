@@ -1,0 +1,188 @@
+[
+ {
+  "nama": "plester",
+  "sisi": 2.0,
+  "warna": "#afa79b",
+  "sumber": "Poly Haven: plastered_wall"
+ },
+ {
+  "nama": "beton",
+  "sisi": 3.0,
+  "warna": "#8c856f",
+  "sumber": "Poly Haven: concrete_wall_008"
+ },
+ {
+  "nama": "batukali",
+  "sisi": 2.2,
+  "warna": "#8a7e6f",
+  "sumber": "Poly Haven: coral_stone_wall"
+ },
+ {
+  "nama": "batubelah",
+  "sisi": 2.4,
+  "warna": "#83715a",
+  "sumber": "Poly Haven: rustic_stone_wall_02"
+ },
+ {
+  "nama": "sirap",
+  "sisi": 2.4,
+  "warna": "#877e6f",
+  "sumber": "Poly Haven: roof_slates_02"
+ },
+ {
+  "nama": "genteng",
+  "sisi": 2.4,
+  "warna": "#7f5541",
+  "sumber": "ambientCG: RoofingTiles014B"
+ },
+ {
+  "nama": "seng",
+  "sisi": 2.0,
+  "warna": "#a8b0ac",
+  "sumber": "Poly Haven: corrugated_iron"
+ },
+ {
+  "nama": "spandek",
+  "sisi": 2.0,
+  "warna": "#672416",
+  "sumber": "Poly Haven: box_profile_metal_sheet"
+ },
+ {
+  "nama": "dak",
+  "sisi": 4.0,
+  "warna": "#555653",
+  "sumber": "Poly Haven: concrete_floor_worn_001"
+ },
+ {
+  "nama": "papan",
+  "sisi": 2.0,
+  "warna": "#604c3b",
+  "sumber": "Poly Haven: weathered_brown_planks"
+ },
+ {
+  "nama": "kayu",
+  "sisi": 1.6,
+  "warna": "#5f2c18",
+  "sumber": "Poly Haven: dark_wood"
+ },
+ {
+  "nama": "bata",
+  "sisi": 1.8,
+  "warna": "#65514a",
+  "sumber": "Poly Haven: red_brick_03"
+ },
+ {
+  "nama": "keramik",
+  "sisi": 2.4,
+  "warna": "#726557",
+  "sumber": "Poly Haven: granite_tile_04"
+ },
+ {
+  "nama": "aspal",
+  "sisi": 3.0,
+  "warna": "#494844",
+  "sumber": "ambientCG: Asphalt027A"
+ },
+ {
+  "nama": "andesit",
+  "sisi": 2.6,
+  "warna": "#857a6b",
+  "sumber": "Poly Haven: floor_pavement"
+ },
+ {
+  "nama": "conblock",
+  "sisi": 2.0,
+  "warna": "#665d52",
+  "sumber": "Poly Haven: concrete_pavers"
+ },
+ {
+  "nama": "trotoar",
+  "sisi": 3.0,
+  "warna": "#84796e",
+  "sumber": "Poly Haven: concrete_pavement_02"
+ },
+ {
+  "nama": "paving",
+  "sisi": 2.2,
+  "warna": "#593a32",
+  "sumber": "Poly Haven: square_pavers"
+ },
+ {
+  "nama": "rumput",
+  "sisi": 1.6,
+  "warna": "#577325",
+  "sumber": "ambientCG: Grass007"
+ },
+ {
+  "nama": "rumputtipis",
+  "sisi": 2.6,
+  "warna": "#9a955d",
+  "sumber": "ambientCG: Ground037"
+ },
+ {
+  "nama": "serasah",
+  "sisi": 2.4,
+  "warna": "#6e5635",
+  "sumber": "Poly Haven: leaves_forest_ground"
+ },
+ {
+  "nama": "tanah",
+  "sisi": 3.0,
+  "warna": "#55422d",
+  "sumber": "Poly Haven: forest_ground_05"
+ },
+ {
+  "nama": "kerikil",
+  "sisi": 2.0,
+  "warna": "#696a66",
+  "sumber": "ambientCG: Gravel043"
+ },
+ {
+  "nama": "lintasan",
+  "sisi": 2.4,
+  "warna": "#231e1d",
+  "sumber": "Poly Haven: asphalt_track"
+ },
+ {
+  "nama": "kulitkasar",
+  "sisi": 1.6,
+  "warna": "#564e3d",
+  "sumber": "Poly Haven: bark_brown_02"
+ },
+ {
+  "nama": "kulithalus",
+  "sisi": 1.6,
+  "warna": "#9a806a",
+  "sumber": "Poly Haven: japanese_camphor_bark"
+ },
+ {
+  "nama": "kulitpalem",
+  "sisi": 1.4,
+  "warna": "#9d9183",
+  "sumber": "Poly Haven: palm_tree_bark"
+ },
+ {
+  "nama": "batualam",
+  "sisi": 2.4,
+  "warna": "#78746a",
+  "sumber": "alat-itb/bahan.py: Voronoi"
+ },
+ {
+  "nama": "sisik",
+  "sisi": 2.4,
+  "warna": "#959493",
+  "sumber": "alat-itb/bahan.py: sisik"
+ },
+ {
+  "nama": "kubus",
+  "sisi": 2.56,
+  "warna": "#909090",
+  "sumber": "alat-itb/bahan.py: kubus"
+ },
+ {
+  "nama": "kulitkelupas",
+  "sisi": 1.8,
+  "warna": "#98836d",
+  "sumber": "Poly Haven: japanese_zelkova_bark"
+ }
+]
