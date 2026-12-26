@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1f4f3" />
+    <title>Tinta Ganesha | Kampus ITB dalam 3D</title>
+    <link rel="canonical" href="https://www.itbtown.online/" />
+    <meta property="og:url" content="https://www.itbtown.online/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tinta Ganesha" />
+    <meta property="og:image" content="https://www.itbtown.online/sampul.jpg" />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tinta Ganesha" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="/ikon/lambang.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/ikon/lambang-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/huruf/judul-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/huruf/teks-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("/huruf/judul-600.woff2") format("woff2"); }
+      @font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url("/huruf/teks-400.woff2") format("woff2"); }
+      @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url("/huruf/teks-600.woff2") format("woff2"); }
+      body { margin: 0; background: #f1f4f3; }
+      #loading { position: fixed; inset: 0; z-index: 100; display: grid; align-content: center; justify-items: center; gap: clamp(20px, 5vh, 44px); padding: 24px max(24px, 5vw); background: #f1f4f3; color: #14203a; font: 16px/1.5 Barlow, system-ui, sans-serif; transition: opacity 0.7s, visibility 0s 0.7s; }
+      #loading.done { opacity: 0; visibility: hidden; pointer-events: none; }
+      #loading .langit { width: min(1000px, 100%); height: auto; transition: opacity 0.3s; }
+      #loading .isi { fill: #f1f4f3; }
+      #loading .pensil { opacity: 0.16; }
+      #loading .tinta { clip-path: inset(-20px calc(100% - 100% * var(--maju, 0)) -20px -20px); transition: clip-path 0.4s ease-out; }
+      #loading .ket { display: flex; align-items: end; justify-content: space-between; gap: 12px 32px; width: min(1000px, 100%); }
+      #loading b { font: 600 clamp(32px, 5.4vw, 58px)/1 "Barlow Semi Condensed", Barlow, system-ui, sans-serif; letter-spacing: -0.015em; }
+      #loading p { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+      #loading .kerja { display: none; gap: 10px; }
+      #loading .kerja > * { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border: 1.5px solid #14203a; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+      #loading .kerja > :first-child { background: #14203a; color: #f1f4f3; }
+      #loading.gagal .kerja { display: flex; flex-wrap: wrap; }
+      #loading.gagal .ket { display: grid; justify-content: start; }
+      #loading.gagal b { font-size: clamp(28px, 4vw, 40px); }
+      #loading.gagal p { max-width: 56ch; text-align: left; }
+      #loading.gagal i { display: none; }
+      #loading.gagal small { display: block; max-width: 60ch; margin-top: 12px; font-size: 13px; line-height: 1.45; opacity: 0.75; text-align: left; user-select: text; -webkit-user-select: text; }
+      #loading i { display: inline-block; min-width: 3.2em; font-style: normal; font-weight: 600; }
+      @media (max-width: 720px) { #loading .ket { display: grid; justify-content: start; } #loading p { text-align: left; } }
+      @media (prefers-reduced-motion: reduce) { #loading, #loading .tinta { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main id="kampus"></main>
+    <div id="loading" role="status">
+      <svg class="langit" viewBox="-6 60 1012 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs>
+          <g id="langit-kampus">
+            <g stroke-width="1.2" opacity="0.6"><path d="M0 196C70 184 130 176 196 150C250 128 300 100 352 84C380 76 398 80 420 78C452 74 470 84 500 82C534 80 556 70 590 76C640 84 690 116 752 136C830 160 910 172 1000 190"/><path d="M250 146C300 122 340 106 380 100M610 98C660 112 700 130 740 144M420 92C440 98 460 96 480 100M520 98C540 92 560 92 580 96"/></g>
+            <g class="isi" stroke="none"><path d="M128 250V216L104 219C132 214 150 202 166 184L152 182C174 176 190 160 200 140L190 125C220 137 278 137 308 125L298 140C308 160 324 176 346 182L332 184C348 202 366 214 394 219L370 216V250Z"/><path d="M128 250V216L104 219C132 214 150 202 166 184L152 182C174 176 190 160 200 140L190 125C220 137 278 137 308 125L298 140C308 160 324 176 346 182L332 184C348 202 366 214 394 219L370 216V250Z" transform="translate(502 0)"/></g>
+            <path d="M128 216H370M166 184H332M200 140H298M145.3 216V250M162.6 216V250M179.9 216V250M197.2 216V250M214.4 216V250M283.6 216V250M300.9 216V250M318.2 216V250M335.5 216V250M352.8 216V250M179.8 184L143.2 215M208.2 140L174.8 181M193.7 184L164.3 215M216.3 140L189.7 181M207.5 184L185.5 215M224.5 140L204.5 181M221.3 184L206.7 215M232.7 140L219.3 181M235.2 184L227.8 215M240.8 140L234.2 181M249.0 184L249.0 215M249.0 140L249.0 181M262.8 184L270.2 215M257.2 140L263.8 181M276.7 184L291.3 215M265.3 140L278.7 181M290.5 184L312.5 215M273.5 140L293.5 181M304.3 184L333.7 215M281.7 140L308.3 181M318.2 184L354.8 215M289.8 140L323.2 181M223 250V227H275V250M249 227V250M630 216H872M668 184H834M702 140H800M647.3 216V250M664.6 216V250M681.9 216V250M699.2 216V250M716.4 216V250M785.6 216V250M802.9 216V250M820.2 216V250M837.5 216V250M854.8 216V250M681.8 184L645.2 215M710.2 140L676.8 181M695.7 184L666.3 215M718.3 140L691.7 181M709.5 184L687.5 215M726.5 140L706.5 181M723.3 184L708.7 215M734.7 140L721.3 181M737.2 184L729.8 215M742.8 140L736.2 181M751.0 184L751.0 215M751.0 140L751.0 181M764.8 184L772.2 215M759.2 140L765.8 181M778.7 184L793.3 215M767.3 140L780.7 181M792.5 184L814.5 215M775.5 140L795.5 181M806.3 184L835.7 215M783.7 140L810.3 181M820.2 184L856.8 215M791.8 140L825.2 181M725 250V227H777V250M751 227V250M428 170H460M540 170H572M432 163H456M544 163H568M470 182H530M488 163A12 12 0 1 0 512 163A12 12 0 1 0 488 163M500 163V155.500M500 163L505.500 166" stroke-width="0.8"/>
+            <path d="M0 250H22.8V244L9.0 245.5L17.7 231.7L11.0 230.2L18.6 216.3L13.2 214.8L19.4 201.0L15.4 199.5L20.4 185.7L17.8 184.2L21.4 170.3L20.4 168.8L22.5 155.0L24 147L25.5 155.0L27.6 168.8L26.6 170.3L30.2 184.2L27.6 185.7L32.6 199.5L28.6 201.0L34.8 214.8L29.4 216.3L37.0 230.2L30.3 231.7L39.0 245.5L25.2 244V250H60.8V244L50.0 245.5L57.0 234.2L52.0 232.7L57.8 221.4L54.0 219.9L58.7 208.6L56.2 207.1L59.6 195.8L58.7 194.3L60.6 183.0L62 175L63.4 183.0L65.3 194.3L64.4 195.8L67.8 207.1L65.3 208.6L70.0 219.9L66.2 221.4L72.0 232.7L67.0 234.2L74.0 245.5L63.2 244V250L128 250V216L104 219C132 214 150 202 166 184L152 182C174 176 190 160 200 140L190 125C220 137 278 137 308 125L298 140C308 160 324 176 346 182L332 184C348 202 366 214 394 219L370 216V250H400H436V170H452V250H470V178C470 158 484 146 500 146C516 146 530 158 530 178V250H548V170H564V250L630 250V216L606 219C634 214 652 202 668 184L654 182C676 176 692 160 702 140L692 125C722 137 780 137 810 125L800 140C810 160 826 176 848 182L834 184C850 202 868 214 896 219L872 216V250H936.8V244L926.0 245.5L933.0 234.2L928.0 232.7L933.8 221.4L930.0 219.9L934.7 208.6L932.2 207.1L935.6 195.8L934.7 194.3L936.6 183.0L938 175L939.4 183.0L941.3 194.3L940.4 195.8L943.8 207.1L941.3 208.6L946.0 219.9L942.2 221.4L948.0 232.7L943.0 234.2L950.0 245.5L939.2 244V250H974.8V244L961.0 245.5L969.7 231.7L963.0 230.2L970.6 216.3L965.2 214.8L971.4 201.0L967.4 199.5L972.4 185.7L969.8 184.2L973.4 170.3L972.4 168.8L974.5 155.0L976 147L977.5 155.0L979.6 168.8L978.6 170.3L982.2 184.2L979.6 185.7L984.6 199.5L980.6 201.0L986.8 214.8L981.4 216.3L989.0 230.2L982.3 231.7L991.0 245.5L977.2 244V250H1000" stroke-width="2.2"/>
+          </g>
+        </defs>
+        <use class="pensil" href="#langit-kampus"/><use class="tinta" href="#langit-kampus"/>
+      </svg>
+      <div class="ket"><b>Tinta Ganesha</b><p><span>Mengunduh kampus</span> <i>0%</i></p><div class="kerja"><button type="button" onclick="location.reload()">Muat ulang</button></div></div>
+    </div>
+    <noscript>Tinta Ganesha membutuhkan JavaScript untuk menggambar kampus.</noscript>
+    <script type="module" src="/src/kampus/nyata/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.*
+.vercel
+output/
+alat-itb/.medan-mentah.npy
+__pycache__/

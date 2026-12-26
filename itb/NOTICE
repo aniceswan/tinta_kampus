@@ -1,0 +1,62 @@
+Inkline Town
+Copyright 2026 Sandro Maglione (https://typeonce.games)
+
+This product includes software developed by Sandro Maglione
+(https://typeonce.games).
+
+Under section 4(d) of the Apache License, Version 2.0, every copy or
+derivative work of this software that is passed on, in source or in object
+form (a built and published game included), must carry this NOTICE: in a
+NOTICE file with it, in its documentation, or wherever it shows third-party
+notices, such as a game's credits or about screen.
+
+The Typeonce name and logo belong to their owner and are not licensed under
+the Apache License (see its section 6).
+
+--------------------------------------------------------------------------
+
+Tinta Ganesha (https://github.com/aniceswan/tinta_kampus)
+Copyright 2026 aniceswan
+
+The map began from Inkline Town, credited above. The game itself is no longer
+part of this repository. The map adds the following third-party data and material.
+
+Map data (src/kampus/data, public/nyata/tapak.bin, public/nyata/kota.bin)
+  (c) OpenStreetMap contributors, Open Database License 1.0
+  (https://www.openstreetmap.org/copyright); the surrounding city through
+  OpenFreeMap (https://openfreemap.org).
+
+Coastline of Indonesia on the floor of the Plaza Widya pond (src/kampus/nyata/halaman/intel.ts)
+  Made with Natural Earth, 1:10m land, public domain
+
+Terrain (public/nyata/medan.bin)
+  AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/), which
+  include SRTM data courtesy of NASA and the U.S. Geological Survey.
+  Produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus
+  Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
+  Union and ESA; all rights reserved.
+
+Material textures (public/nyata/bahan, public/nyata/daun*.avif, and their
+half-size copies in public/nyata/kecil)
+  Made from scans by Poly Haven (https://polyhaven.com) and ambientCG
+  (https://ambientcg.com), CC0 1.0.
+
+Fonts
+  Barlow, (c) The Barlow Project Authors (https://github.com/jpt/barlow),
+  SIL Open Font License 1.1: see public/huruf/OFL.txt.
+  Letter outlines in public/nyata/huruf.json are derived from Poppins
+  (c) The Poppins Project Authors and Liberation Serif (c) Red Hat, Inc.,
+  SIL Open Font License 1.1.
+
+Tour narration (public/nyata/narasi.mp3)
+  "Tur Kampus Ganesha (elevenlabs.io)": a synthetic voice, not a live recording,
+  made with ElevenLabs (https://elevenlabs.io), voice "Nilasari", on the free
+  plan, from a text written for this project. Attribution to elevenlabs.io is
+  required and the narration may not be used commercially; the licence of this
+  repository does not extend to it. The music under it was made for this project.
+
+Software
+  three.js (https://threejs.org), (c) three.js authors, MIT License.
+
+This is a personal project. It is not made or endorsed by Institut Teknologi
+Bandung; names and marks shown on the buildings belong to their owners.
