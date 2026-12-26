@@ -1,0 +1,1095 @@
+/* Tinta Padjadjaran: lembar kertas gambar dan tinta biru tua di atas kampus. Malam hari kertasnya ikut gelap. */
+@font-face {
+  font-family: Barlow;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/huruf/teks-600.woff2") format("woff2");
+}
+:root {
+  font-family: Barlow, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  background: #f1f4f3;
+  -webkit-text-size-adjust: 100%;
+  --judul: "Barlow Semi Condensed", Barlow, system-ui, sans-serif;
+  --tap: 36px;
+  --celah: 14px;
+  --bulat: 9px;
+  --t: env(safe-area-inset-top, 0px);
+  --b: env(safe-area-inset-bottom, 0px);
+  --l: env(safe-area-inset-left, 0px);
+  --r: env(safe-area-inset-right, 0px);
+}
+body {
+  --kertas: #f1f4f3;
+  --tinta: #14203a;
+  --redup: #505c74;
+  --garis: rgb(20 32 58 / 0.2);
+  --arsir: rgb(20 32 58 / 0.08);
+  --biru: #1a5a9e;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: var(--tinta);
+  accent-color: var(--biru);
+  -webkit-tap-highlight-color: transparent;
+}
+body[data-suasana="malam"] {
+  --kertas: #111a2e;
+  --tinta: #e6ecf3;
+  --redup: #a3b0c4;
+  --garis: rgb(230 236 243 / 0.24);
+  --arsir: rgb(230 236 243 / 0.11);
+  --biru: #8fbdf0;
+  color-scheme: dark;
+}
+body.sentuh {
+  --tap: 44px;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+#kampus,
+#kanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#kanvas {
+  display: block;
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#kanvas:active {
+  cursor: grabbing;
+}
+body[data-cara="jalan"] #kanvas {
+  cursor: crosshair;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2.5px solid var(--biru);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.kertas {
+  background: var(--kertas);
+  border: 1.5px solid var(--tinta);
+  border-radius: var(--bulat);
+  transition: background 0.4s, border-color 0.4s, color 0.4s;
+}
+
+/* ------------------------------------------------------------------ bilah atas */
+
+.atas {
+  position: fixed;
+  z-index: 4;
+  top: calc(var(--celah) + var(--t));
+  left: calc(var(--celah) + var(--l));
+  right: calc(var(--celah) + var(--r));
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+}
+.atas > * {
+  pointer-events: auto;
+}
+#lainnya:hover,
+.kompas:hover,
+#loncat:hover {
+  background: color-mix(in srgb, var(--kertas) 90%, var(--tinta));
+}
+.cari {
+  position: relative;
+  flex: 0 1 320px;
+  min-width: 130px;
+}
+.cari label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: calc(var(--tap) + 10px);
+  padding: 0 13px;
+}
+.cari input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.cari input::placeholder {
+  color: var(--redup);
+  opacity: 1;
+}
+.cari label:focus-within {
+  outline: 2.5px solid var(--biru);
+  outline-offset: 1px;
+}
+/* the paper stays still and only what is on it scrolls */
+.gulung {
+  display: flex;
+  overflow: hidden;
+}
+.gulung > :last-child {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--garis) transparent;
+}
+#kotak-hasil {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  right: 0;
+  min-width: 270px;
+  max-height: min(440px, 60dvh);
+}
+#hasil {
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+}
+#hasil li {
+  display: grid;
+  padding: 7px 10px;
+  border-radius: 6px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+#hasil li small {
+  color: var(--redup);
+  font-size: 13px;
+}
+#hasil li[aria-selected="true"],
+#hasil li:hover {
+  background: var(--arsir);
+}
+#hasil li.kosong {
+  color: var(--redup);
+  cursor: default;
+  background: none;
+}
+.segmen,
+#alat {
+  display: flex;
+  gap: 2px;
+  padding: 3.5px;
+}
+.atas .suasana {
+  margin-left: auto;
+}
+.segmen button,
+#alat > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: var(--tap);
+  height: var(--tap);
+  padding: 0 11px;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#alat > * {
+  padding: 0 8px;
+}
+.segmen button:hover,
+#alat > *:hover,
+.tumpuk button:hover,
+#tur button:hover {
+  background: var(--arsir);
+}
+.segmen button[aria-pressed="true"],
+.tumpuk button[aria-pressed="true"],
+#tur :is(#tur-jeda, #tur-suara)[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--kertas);
+}
+#lainnya {
+  display: none;
+  place-items: center;
+  width: calc(var(--tap) + 10px);
+  height: calc(var(--tap) + 10px);
+}
+@media (min-width: 1181px) {
+  #alat span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ------------------------------------------------------------------ kendali kamera */
+
+.kanan {
+  position: fixed;
+  z-index: 3;
+  right: calc(var(--celah) + var(--r));
+  bottom: calc(var(--celah) + var(--b));
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.tumpuk {
+  display: grid;
+  padding: 3.5px;
+  gap: 2px;
+}
+.tumpuk button {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 6px;
+}
+.tumpuk b {
+  font: 600 16px/1 var(--judul);
+}
+.kompas {
+  display: grid;
+  width: calc(var(--tap) + 10px);
+  height: calc(var(--tap) + 10px);
+  border-radius: 50%;
+}
+.kompas i,
+.kompas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kompas path:first-child {
+  color: var(--biru);
+}
+.bawah {
+  position: fixed;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(var(--celah) + var(--b));
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--celah));
+}
+#cara button {
+  height: calc(var(--tap) + 4px);
+  padding: 0 16px;
+  font-weight: 600;
+}
+#depan {
+  margin: 0;
+  padding: 5px 13px;
+  font-weight: 600;
+}
+#tur {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 5px 5px 8px;
+  overflow: hidden;
+  transition: opacity 0.5s;
+}
+#tur[hidden] {
+  display: none;
+}
+#tur button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--tap) + 8px);
+  height: var(--tap);
+  border-radius: 6px;
+}
+#tur-jeda .putar,
+#tur-jeda[aria-pressed="true"] .sela,
+#tur-suara .bisu,
+#tur-suara[aria-pressed="true"] .bunyi {
+  display: none;
+}
+#tur-jeda[aria-pressed="true"] .putar,
+#tur-suara[aria-pressed="true"] .bisu {
+  display: inline;
+}
+#tur > i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--biru);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+/* the flight has the whole screen; its three buttons go too once the pointer rests */
+body[data-cara="tur"] :is(.atas, .kanan, #cara, #info, #munculkan) {
+  display: none !important;
+}
+body[data-cara="tur"] .bawah {
+  display: grid !important;
+}
+body.sepi #tur {
+  opacity: 0;
+}
+body.sepi #kanvas {
+  cursor: none;
+}
+body[data-cara="jalan"] .hanya-peta,
+body:not([data-cara="jalan"]) .hanya-jalan {
+  display: none !important;
+}
+/* on foot the compass moves up, clear of the jump button */
+body.sentuh[data-cara="jalan"] .kanan {
+  bottom: calc(var(--celah) + 158px + var(--b));
+}
+#tuas {
+  position: fixed;
+  z-index: 3;
+  left: calc(var(--celah) + 10px + var(--l));
+  bottom: calc(var(--celah) + 76px + var(--b));
+  width: 128px;
+  height: 128px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--kertas) 45%, transparent);
+  touch-action: none;
+}
+#tuas i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  background: var(--tinta);
+}
+#loncat {
+  position: fixed;
+  z-index: 3;
+  right: calc(var(--celah) + var(--r));
+  bottom: calc(var(--celah) + 92px + var(--b));
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: calc(var(--tap) + 8px);
+  padding: 0 14px 0 11px;
+  font-weight: 600;
+}
+/* the buttons leave the picture after a few seconds; this quiet one brings them back */
+#munculkan {
+  position: fixed;
+  z-index: 4;
+  top: calc(var(--celah) + var(--t));
+  right: calc(var(--celah) + var(--r));
+  display: none;
+  place-items: center;
+  width: calc(var(--tap) + 4px);
+  height: calc(var(--tap) + 4px);
+  border-radius: 50%;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+#munculkan:hover,
+#munculkan:focus-visible {
+  opacity: 1;
+}
+body.lega #munculkan {
+  display: grid;
+}
+.atas,
+.kanan,
+#cara,
+#loncat {
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+body.lega :is(.atas, .kanan, #cara),
+body.lega:not(.sentuh) #loncat {
+  opacity: 0;
+  visibility: hidden;
+}
+/* what a thumb walks and jumps with stays, only fainter */
+body.lega :is(#tuas, #loncat) {
+  opacity: 0.45;
+}
+#kredit {
+  margin-top: 18px;
+}
+#kredit summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#pesan {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  top: calc(var(--celah) + var(--tap) + 26px + var(--t));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 9px 16px;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--celah));
+  background: var(--tinta);
+  color: var(--kertas);
+}
+
+/* the opening menu has the picture to itself */
+body.ada-menu :is(.atas, .kanan, .bawah, #tuas, #loncat, #info, #munculkan) {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ nama gedung */
+
+#label {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#label span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin-top: -6px;
+  padding: 0 5px;
+  visibility: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--kertas) 82%, transparent);
+  font-size: 10.5px;
+  line-height: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  will-change: transform;
+}
+#label span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 6px;
+  background: color-mix(in srgb, var(--kertas) 82%, transparent);
+}
+#label span.on {
+  background: var(--tinta);
+  color: var(--kertas);
+}
+#label span.on::after {
+  background: var(--tinta);
+}
+
+/* ------------------------------------------------------------------ panel info */
+
+#info {
+  position: fixed;
+  z-index: 3;
+  top: calc(var(--celah) + var(--tap) + 22px + var(--t));
+  left: calc(var(--celah) + var(--l));
+  width: min(372px, calc(100vw - 2 * var(--celah)));
+  max-height: calc(100dvh - var(--tap) - 2 * var(--celah) - 60px);
+}
+.isi-info {
+  padding: 16px 18px 14px;
+}
+.jenis {
+  margin: 0 44px 2px 0;
+  color: var(--redup);
+}
+#info h2,
+.lembar h2 {
+  margin: 0 44px 16px 0;
+  font: 600 25px/1.12 var(--judul);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.tutup {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 6px;
+}
+.tutup:hover {
+  background: var(--arsir);
+}
+.tindakan {
+  display: flex;
+  gap: 8px;
+}
+.tindakan button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  height: calc(var(--tap) + 4px);
+  border: 1.5px solid var(--tinta);
+  border-radius: 7px;
+  font-weight: 600;
+}
+.tindakan button:first-child {
+  flex: 1.7;
+  background: var(--tinta);
+  color: var(--kertas);
+}
+.tindakan button:first-child:hover,
+.pilihan .utama:hover {
+  background: color-mix(in srgb, var(--tinta) 86%, var(--kertas));
+}
+.tindakan button:last-child:hover {
+  background: var(--arsir);
+}
+.ukuran {
+  display: grid;
+  grid-template-columns: 172px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin: 14px 0;
+}
+.ukuran .facts {
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin: 0;
+}
+.denah {
+  width: 100%;
+  height: auto;
+}
+.denah path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.denah .tapak {
+  fill: var(--arsir);
+  stroke-width: 2;
+}
+.denah text {
+  fill: var(--redup);
+  font-size: 12px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin: 0 0 12px;
+}
+.facts .wide {
+  grid-column: 1 / -1;
+}
+.facts dt {
+  color: var(--redup);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.facts dd {
+  margin: 0;
+}
+details.story {
+  border-top: 1.5px solid var(--garis);
+}
+details.story summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: calc(var(--tap) + 8px);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+details.story summary::-webkit-details-marker {
+  display: none;
+}
+details.story summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin: -4px 5px 0 auto;
+  border: solid currentColor;
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(45deg);
+}
+details.story[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+details.story p {
+  margin: 0 0 10px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.bullets {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+.bullets li {
+  margin-bottom: 5px;
+}
+.bullets li::marker {
+  color: var(--biru);
+}
+details.story .sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  color: var(--redup);
+  font-size: 13px;
+}
+.muted {
+  color: var(--redup);
+}
+.small {
+  font-size: 13px;
+}
+.isi-info > .small {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ lembar */
+
+.dialog {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(18px + var(--t)) 16px calc(18px + var(--b));
+  background: rgb(12 20 38 / 0.45);
+}
+.lembar {
+  position: relative;
+  width: min(480px, 100%);
+  max-height: 100%;
+  border: 1.5px solid var(--tinta);
+  border-radius: 14px;
+  background: var(--kertas);
+  transition: background 0.4s, border-color 0.4s;
+}
+.isi-lembar {
+  padding: 24px 26px 22px;
+}
+.lembar:focus {
+  outline: none;
+}
+.lembar.lebar {
+  width: min(700px, 100%);
+}
+.lembar h3 {
+  margin: 24px 0 8px;
+  font: 600 18px/1.2 var(--judul);
+}
+.lembar h2 + h3 {
+  margin-top: 0;
+}
+/* the opening menu: the campus itself, with its name and three ways in */
+#menu {
+  display: block;
+  padding: 0;
+  background:
+    linear-gradient(to top, rgb(10 17 34 / 0.84), rgb(10 17 34 / 0.5) 24%, transparent 54%),
+    linear-gradient(to bottom, rgb(10 17 34 / 0.3), transparent 16%);
+}
+.lembar.menu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: calc(20px + var(--t)) calc(clamp(20px, 5vw, 72px) + var(--r)) calc(clamp(24px, 7vh, 64px) + var(--b)) calc(clamp(20px, 5vw, 72px) + var(--l));
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+}
+.menu h1 {
+  margin: 0 0 28px;
+  font: 600 clamp(46px, 7.4vw, 104px)/0.95 var(--judul);
+  letter-spacing: -0.025em;
+}
+.pilihan {
+  display: flex;
+  gap: 10px;
+}
+.pilihan button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-width: 148px;
+  height: 54px;
+  padding: 0 24px 0 20px;
+  border: 1.5px solid rgb(255 255 255 / 0.6);
+  border-radius: var(--bulat);
+  background: rgb(10 17 34 / 0.42);
+  color: #fff;
+  font: 600 18px/1 var(--judul);
+  transition: background 0.15s, border-color 0.15s;
+}
+.pilihan button:hover {
+  border-color: #fff;
+  background: rgb(10 17 34 / 0.7);
+}
+.pilihan .utama,
+.pilihan .utama:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #14203a;
+}
+.pilihan .utama:hover {
+  border-color: #dfe7ee;
+  background: #dfe7ee;
+}
+.pilihan svg {
+  flex: none;
+  width: 23px;
+  height: 23px;
+}
+.menu button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.pojok {
+  position: absolute;
+  top: calc(16px + var(--t));
+  right: calc(16px + var(--r));
+  display: flex;
+  gap: 4px;
+}
+.menu .pojok :is(button, a) {
+  position: static;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--bulat);
+  background: none;
+  color: #fff;
+}
+.menu .pojok :is(button, a):hover {
+  background: rgb(10 17 34 / 0.45);
+}
+.menu:not(.lagi) .pojok .tutup {
+  display: none;
+}
+.kaki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 22px 0 0;
+}
+.kaki > * {
+  text-decoration: underline;
+  text-decoration-color: var(--garis);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.kaki > *:hover {
+  text-decoration-color: currentColor;
+}
+.mutu {
+  display: grid;
+  gap: 8px;
+}
+.mutu label {
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--garis);
+  border-radius: var(--bulat);
+  cursor: pointer;
+}
+.mutu label:hover {
+  background: var(--arsir);
+}
+.mutu label:has(input:checked) {
+  border-color: var(--tinta);
+}
+.mutu input,
+.sakelar input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+}
+.sakelar input {
+  margin: 0;
+}
+.mutu span {
+  display: grid;
+}
+.mutu small {
+  color: var(--redup);
+  font-size: 14px;
+}
+.sakelar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: calc(var(--tap) + 2px);
+  cursor: pointer;
+}
+.keping {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.keping button {
+  min-height: calc(var(--tap) - 4px);
+  padding: 0 11px;
+  border: 1.5px solid var(--garis);
+  border-radius: 7px;
+}
+.keping button:hover {
+  border-color: var(--tinta);
+}
+.tombol {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+.tombol div {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+}
+.tombol dt {
+  font-weight: 600;
+}
+.tombol dd {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ layar kecil */
+
+@media (max-width: 1180px) {
+  .atas .suasana span {
+    display: none;
+  }
+  #lainnya {
+    display: grid;
+  }
+  #alat {
+    display: none;
+    position: absolute;
+    top: calc(var(--tap) + 17px);
+    right: 0;
+  }
+  #alat.buka {
+    display: grid;
+  }
+  #alat > * {
+    justify-content: start;
+    gap: 11px;
+    height: calc(var(--tap) + 4px);
+    padding: 0 18px 0 12px;
+  }
+}
+/* the panel at the left leaves the middle to the right of it */
+@media (min-width: 721px) and (max-width: 1180px) {
+  body.ada-info .bawah {
+    left: calc(50% + 170px);
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --celah: 10px;
+  }
+  .atas {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cari {
+    flex: 1 1 130px;
+  }
+  .atas .suasana {
+    order: 5;
+    margin: 0;
+  }
+  #kotak-hasil {
+    left: 0;
+    right: calc(-1 * var(--tap) - 18px);
+  }
+  #info {
+    top: auto;
+    right: calc(var(--celah) + var(--r));
+    bottom: calc(var(--celah) + var(--tap) + 26px + var(--b));
+    width: auto;
+    max-height: 46dvh;
+  }
+  body.ada-info .kanan {
+    display: none;
+  }
+  .kanan {
+    bottom: calc(var(--celah) + var(--tap) + 34px + var(--b));
+  }
+  body:not(.sentuh) #loncat {
+    bottom: calc(var(--celah) + 2 * var(--tap) + 54px + var(--b));
+  }
+  .bawah {
+    bottom: calc(var(--celah) + 10px + var(--b));
+  }
+  #pesan {
+    top: calc(var(--celah) + 2 * var(--tap) + 44px + var(--t));
+  }
+  .tombol div {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+  .isi-lembar {
+    padding: 20px 18px 18px;
+  }
+  .pilihan {
+    flex-wrap: wrap;
+  }
+  .pilihan button {
+    flex: 1;
+    min-width: 0;
+    padding: 0 12px;
+  }
+  .pilihan .utama {
+    flex-basis: 100%;
+  }
+  .menu h1 {
+    margin-bottom: 22px;
+  }
+  .kaki {
+    margin-top: 14px;
+  }
+}
+@media (max-height: 520px) {
+  body.sentuh[data-cara="jalan"] .kanan {
+    bottom: calc(var(--celah) + 128px + var(--b));
+  }
+  .tumpuk :is(#tegak, #awal, #nama) {
+    display: none;
+  }
+  #tuas {
+    bottom: calc(var(--celah) + 8px + var(--b));
+  }
+  #loncat {
+    bottom: calc(var(--celah) + 66px + var(--b));
+  }
+  .menu h1 {
+    margin-bottom: 16px;
+    font-size: 44px;
+  }
+  .pilihan button {
+    height: 46px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog:not(#menu) {
+    animation: muncul 0.18s ease-out;
+  }
+  #info {
+    animation: masuk 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kertas,
+  .lembar {
+    transition: none;
+  }
+}
+@keyframes muncul {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes masuk {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* for screenshots: the picture alone */
+body.polos #kampus > :not(#kanvas) {
+  display: none !important;
+}
+
+/* gamepad: a small dot marks the middle of the map, where A asks what stands there */
+#bidik {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px rgb(17 26 46 / 0.75);
+  pointer-events: none;
+}
+body.stik #kanvas {
+  cursor: none;
+}
+body.stik .lembar :is(button, a, summary):focus,
+body.stik #info :is(button, a, summary):focus,
+body.stik .lembar label:has(input:focus) {
+  outline: 3px solid var(--biru);
+  outline-offset: 2px;
+}
+body.stik .lembar.menu :is(button, a):focus {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

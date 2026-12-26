@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.*
+.vercel
+alat-unpad/.medan-mentah.npy
+__pycache__/
+referensi/osm/

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1f4f3" />
+    <title>Tinta Padjadjaran | Peta 3D Kampus Jatinangor</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tinta Padjadjaran | Peta 3D Kampus Jatinangor" />
+    <meta property="og:image" content="/sampul.jpg" />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tinta Padjadjaran" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="/ikon/lambang.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/ikon/lambang-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/huruf/judul-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/huruf/teks-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("/huruf/judul-600.woff2") format("woff2"); }
+      @font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url("/huruf/teks-400.woff2") format("woff2"); }
+      @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url("/huruf/teks-600.woff2") format("woff2"); }
+      body { margin: 0; background: #f1f4f3; }
+      #loading { position: fixed; inset: 0; z-index: 100; display: grid; align-content: center; justify-items: center; gap: clamp(20px, 5vh, 44px); padding: 24px max(24px, 5vw); background: #f1f4f3; color: #14203a; font: 16px/1.5 Barlow, system-ui, sans-serif; transition: opacity 0.7s, visibility 0s 0.7s; }
+      #loading.done { opacity: 0; visibility: hidden; pointer-events: none; }
+      #loading .langit { width: min(1000px, 100%); height: auto; transition: opacity 0.3s; }
+      #loading .isi { fill: #f1f4f3; }
+      #loading .pensil { opacity: 0.16; }
+      #loading .tinta { clip-path: inset(-20px calc(100% - 100% * var(--maju, 0)) -20px -20px); transition: clip-path 0.4s ease-out; }
+      #loading .ket { display: flex; align-items: end; justify-content: space-between; gap: 12px 32px; width: min(1000px, 100%); }
+      #loading b { font: 600 clamp(32px, 5.4vw, 58px)/1 "Barlow Semi Condensed", Barlow, system-ui, sans-serif; letter-spacing: -0.015em; }
+      #loading p { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+      #loading .kerja { display: none; gap: 10px; }
+      #loading .kerja > * { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border: 1.5px solid #14203a; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+      #loading .kerja > :first-child { background: #14203a; color: #f1f4f3; }
+      #loading.gagal .kerja { display: flex; flex-wrap: wrap; }
+      #loading.gagal .ket { display: grid; justify-content: start; }
+      #loading.gagal b { font-size: clamp(28px, 4vw, 40px); }
+      #loading.gagal p { max-width: 56ch; text-align: left; }
+      #loading.gagal i { display: none; }
+      #loading.gagal small { display: block; max-width: 60ch; margin-top: 12px; font-size: 13px; line-height: 1.45; opacity: 0.75; text-align: left; user-select: text; -webkit-user-select: text; }
+      #loading i { display: inline-block; min-width: 3.2em; font-style: normal; font-weight: 600; }
+      @media (max-width: 720px) { #loading .ket { display: grid; justify-content: start; } #loading p { text-align: left; } }
+      @media (prefers-reduced-motion: reduce) { #loading, #loading .tinta { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main id="kampus"></main>
+    <div id="loading" role="status">
+      <svg class="langit" viewBox="-6 60 1012 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs>
+          <g id="langit-kampus"><g stroke-width="1.2" opacity="0.6"><path d="M0 200C70 190 120 176 176 142C214 118 250 96 292 92C330 88 352 112 392 130C450 156 520 170 590 164C650 158 700 134 748 124C800 114 850 142 900 168C936 184 970 192 1000 196"/><path d="M292 92C286 116 262 136 240 158M320 98C330 122 352 140 372 152M748 124C742 140 724 152 712 162"/></g><path class="isi" stroke-width="2.2" style="fill:#f1f4f3" opacity="1" d="M20 172H232M20 178H232M30 232V205C30 176 64 176 64 205V232M70 232V205C70 176 104 176 104 205V232M110 232V205C110 176 144 176 144 205V232M150 232V205C150 176 184 176 184 205V232M190 232V205C190 176 224 176 224 205V232"/><path class="isi" stroke-width="2.2" style="fill:#f1f4f3" opacity="1" d="M262 232L288 128L304 152C330 162 356 162 382 152L398 128L424 232Z"/><path class="isi" stroke-width="1.2" opacity="1" d="M296 170H390M292 186H394M288 202H398M304 170V186M322 170V186M340 170V186M358 170V186M376 170V186M312 186V202M332 186V202M352 186V202M372 186V202"/><path class="isi" stroke-width="2.2" style="fill:#f1f4f3" opacity="1" d="M244 210H442V217H244Z"/><path class="isi" stroke-width="2.2" style="fill:#f1f4f3" opacity="1" d="M476 142C476 128 744 128 744 142L734 212H486Z"/><path class="isi" stroke-width="1.4" opacity="1" d="M476 142C476 156 744 156 744 142"/><path class="isi" stroke-width="2.2" style="fill:#f1f4f3" opacity="1" d="M552 212L610 156L668 212Z"/><path class="isi" stroke-width="1.4" opacity="1" d="M582 194L610 168L638 194Z"/><path class="isi" stroke-width="1" opacity="0.7" d="M488 150L493 212M500 151L505 212M512 152L516 212M524 153L528 212M536 153L539 212M548 154L551 212M664 154L662 212M676 154L673 212M688 153L684 212M700 152L696 212M712 152L707 212M724 151L719 212M736 150L730 212"/><path class="isi" stroke-width="1.8" opacity="1" d="M490 212V232M730 212V232M520 212V232M700 212V232M560 212V232M660 212V232M476 232H744"/><path class="isi" stroke-width="2.2" style="fill:#f1f4f3" opacity="1" d="M800 232V176L790 160L796 140L804 158L812 176V232ZM814 232V164L806 142L818 112L820 140L826 164V232ZM828 232V170L822 150L838 122L836 150L840 172V232Z"/><path class="isi" stroke-width="2.2" style="fill:#f1f4f3" opacity="1" d="M772 232V222H868V232Z"/><path class="isi" stroke-width="2.2" style="fill:#f1f4f3" opacity="1" d="M880 232V196H996V232M872 198L892 174H984L1004 198ZM918 174L938 156L958 174Z"/><path class="isi" stroke-width="1.8" opacity="1" d="M452 232V218M439 211.5C435.1 199.8 445.5 190.7 452 192C459.8 190.05 468.9 201.1 465 211.5C459.8 218.65 444.2 218.65 439 211.5Z"/><path class="isi" stroke-width="1.8" opacity="1" d="M760 232V218M749 212.5C745.7 202.6 754.5 194.9 760 196C766.6 194.35 774.3 203.7 771 212.5C766.6 218.55 753.4 218.55 749 212.5Z"/><path class="isi" stroke-width="1.8" opacity="1" d="M252 232V218M243 213.5C240.3 205.4 247.5 199.1 252 200C257.4 198.65 263.7 206.3 261 213.5C257.4 218.45 246.6 218.45 243 213.5Z"/><path stroke-width="2.2" d="M0 232H1000"/></g>
+        </defs>
+        <use class="pensil" href="#langit-kampus"/><use class="tinta" href="#langit-kampus"/>
+      </svg>
+      <div class="ket"><b>Tinta Padjadjaran</b><p><span>Mengunduh kampus</span> <i>0%</i></p><div class="kerja"><button type="button" onclick="location.reload()">Muat ulang</button></div></div>
+    </div>
+    <noscript>Tinta Padjadjaran membutuhkan JavaScript untuk menggambar kampus.</noscript>
+    <script type="module" src="/src/kampus/nyata/main.ts"></script>
+  </body>
+</html>
