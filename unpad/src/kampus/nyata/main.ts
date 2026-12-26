@@ -233,7 +233,7 @@ async function mulai() {
   tuas.addEventListener("pointerup", lepasTuas); tuas.addEventListener("pointercancel", lepasTuas)
 
   // ---------------------------------------------------------------- search
-  const cari = $<HTMLInputElement>("#cari"), hasil = $("#hasil"), kotakHasil = $("#kotak-hasil"), bernama = campus.buildings.filter((b) => b.name)
+  const cari = $<HTMLInputElement>("#cari"), hasil = $("#hasil"), kotakHasil = $("#kotak-hasil"), bernama = campus.buildings.filter((b) => b.name).sort((a, b) => Number(b.campus) - Number(a.campus))
   /** Sebutan sehari-hari yang tidak tertulis di peta. */
   const panggilan: ReadonlyArray<readonly [RegExp, string]> = [
     [/^Gedung Rektorat/, "rektorat kantor pusat lembur awi koloseum"], [/^Masjid Raya/, "mru bale aweuhan masjid agung"], [/^Masjid Ibnu Sina/, "ibnu sina masjid"], [/^Kandaga/, "perpustakaan pusat perpus grha kandaga"], [/Bale Santika/, "bale santika gor aula wisuda olahraga"],
